@@ -1,0 +1,249 @@
+Theoretical Questions :-
+Question 1 : What is Data Loading in Power BI and why is it considered the first step of analysis?
+Data Loading in Power BI means importing data from different sources into Power BI so you can start working with it.
+These sources can include:
+* Excel files
+* Databases (SQL Server, MySQL)
+* Cloud services
+* APIs or web data
+In Power BI, this is usually done using Power Query (Get Data option).
+
+It is the first step of analysis -
+1. No data = no analysis
+You can’t analyze or visualize anything until the data is available inside Power BI.
+2. Foundation for all next steps
+After loading data, you can:
+* Clean and transform it
+* Build relationships (data modeling)
+* Create visuals and dashboards
+3. Ensures correct data source
+Loading helps you connect to the right and updated data, which is critical for accurate insights.
+4. Enables data transformation
+Once loaded, you can fix issues like:
+
+* Missing values
+* Incorrect formats
+* Duplicate records
+
+Workflow in Power BI
+1. Load Data (Get Data)
+2. Transform Data (Power Query)
+3. Model Data (relationships, star schema)
+4. Visualize Data (charts, dashboards)
+
+Question 2 : Explain the difference between “Load” and “Transform Data” in Power BI.
+
+In Power BI, “Load” and “Transform Data” happen right at the start, but they serve very different purposes.
+Load :-
+
+* Meaning: Directly imports data into Power BI as it is
+* When used: When your data is already clean and ready
+* Tool: Happens after clicking Get Data → Load
+* Result: Data goes straight into the model (you can start building visuals)
+
+Transform Data :-
+
+* Meaning: Opens Power Query Editor to clean, shape, and prepare data before loading
+* When used: When data needs fixing or structuring
+* Tool: Transform Data button (Power Query)
+
+Common transformations:-
+
+* Remove duplicates
+* Change data types (text → number)
+* Split columns (e.g., full name → first/last)
+* Filter rows
+* Handle missing values
+
+Key Differences
+
+| Feature      | Load           | Transform Data                  |
+| ------------ | -------------- | ------------------------------- |
+| Purpose      | Import data    | Clean & prepare data            |
+| Speed        | Fast           | Takes time (depends on changes) |
+| Data quality | Same as source | Improved & structured           |
+| Tool used    | Direct load    | Power Query Editor              |
+
+
+Question 3 : What is a Fact Table and a Dimension Table? Give examples from the dataset.
+
+A Fact Table contains quantitative data (numbers/measures) that you want to analyze.
+
+Key features:-
+
+* Stores numeric values (e.g., Sales, Quantity, Profit)
+* Contains foreign keys linking to dimension tables
+* Usually very large
+
+Example (Sales Dataset):
+
+| Product_ID | Customer_ID | Date_ID | Sales | Quantity |
+| ---------- | ----------- | ------- | ----- | -------- |
+| 101        | 1           | 202401  | 500   | 2        |
+| 102        | 2           | 202402  | 300   | 1        |
+
+Here, this is the Fact Table (Sales) because it contains measurable values like Sales and Quantity.
+
+Dimension Table :-
+
+A Dimension Table contains descriptive information used to filter, group, and label data.
+
+Key features:-
+
+* Stores text or categorical data
+* Provides context to fact data
+* Smaller than fact tables
+
+Examples:-
+
+Product Table
+
+| Product_ID | Product_Name | Category    |
+| ---------- | ------------ | ----------- |
+| 101        | Laptop       | Electronics |
+| 102        | Shoes        | Fashion     |
+
+Customer Table
+
+| Customer_ID | Customer_Name | City   |
+| ----------- | ------------- | ------ |
+| 1           | Ali           | Mumbai |
+| 2           | John          | Delhi  |
+
+Date Table
+
+| Date_ID | Year | Month |
+| ------- | ---- | ----- |
+| 202401  | 2024 | Jan   |
+| 202402  | 2024 | Feb   |
+
+Question 4 : Why is Star Schema preferred over Snowflake Schema in Power BI?
+
+Star Schema is generally preferred over Snowflake Schema in Power BI because it’s simpler, faster, and easier to work with in real-world reporting.
+
+Quick difference
+
+* Star Schema: Fact table + denormalized dimension tables (fewer joins)
+* Snowflake Schema: Fact table + normalized dimension tables (more tables, more joins)
+
+Why Star Schema is preferred
+
+1. Better performance
+
+* Fewer relationships → faster query execution
+* Power BI’s engine (VertiPaq) is optimized for simple models
+
+2. Simpler data model
+
+* Easy to understand and design
+* Ideal for dashboards and business users
+
+3. Easier report building
+
+* Drag-and-drop fields without confusion
+* Clear structure: dimensions → facts
+
+4. Efficient filtering
+
+* Single-direction filtering works smoothly
+* Avoids complex filter paths
+
+5. Less complexity in DAX
+
+* Measures are easier to write and debug
+* Lower risk of incorrect calculations
+
+#Why Snowflake Schema is less preferred
+
+1. More complex
+
+* Multiple related dimension tables
+* Harder to manage relationships
+
+2. Slower performance
+
+* Requires more joins → slower queries
+
+3. Confusing for users
+
+* Harder to navigate fields in reports
+
+Practical Questions -
+
+Question 5 : Identify and remove duplicate records based on Date, Country, and State.
+
+To identify and remove duplicate records based on Date, Country, and State in Power BI, you’ll use Power Query Editor.
+1. Open Power Query
+Go to Home → Transform Data
+2. Select required columns
+Hold Ctrl and select:
+Date
+Country
+State
+3. Remove duplicates
+Go to Home tab → Remove Rows → Remove Duplicates
+Power BI will now:
+Keep the first occurrence
+Remove all other duplicate rows based on those 3 columns
+Find the file in the attachment - 
+
+Question 6 : Identify and replace null values in Vaccination_Status
+In Power BI, handling **null values** is an important data cleaning step. You can both **identify** and **replace** them easily using **Power Query Editor**.
+
+1. Identify Null Values
+
+Method 1: Filter
+
+1. Go to **Home → Transform Data**
+2. Select the column
+3. Click the **filter dropdown**
+4. Look for **(null)** and select it
+
+Method 2: Column Quality (very useful)
+
+1. In Power Query, go to **View tab**
+2. Enable:
+
+   * Column Quality
+   * Column Distribution
+
+Here -
+* Valid %
+* Error %
+* Empty (null) %
+
+2. Replace Null Values
+
+Method 1: Replace Values
+
+1. Select the column
+2. Go to **Transform → Replace Values**
+3. In “Value to Find” → type: `null`
+4. In “Replace With” → enter value (e.g., 0, "Unknown")
+
+Method 2: Fill Options (for ordered data)
+
+* **Fill Down** → copies value from above
+* **Fill Up** → copies value from below
+Find the attachment file -
+
+Question 7 : Create a new column to calculate Recovery Rate.
+To calculate the Recovery Rate in a coronavirus dataset using Power BI, you typically use Recovered cases and Confirmed cases.
+Using Calculated coloumn
+Recovery Rate Column = 
+('CovidData'[Recovered] / 'CovidData'[Confirmed]) * 100
+Find the attachment in file
+
+Question 8 : Create a summarized table showing total confirmed cases by Country.
+
+Using Power Query (Transform Data)
+Go to Home → Transform Data
+Select your dataset
+Click Group By
+Configure:
+Group by → Country
+New column name → Total Confirmed
+Operation → Sum
+Column → Confirmed
+Find the attachment in file
+
